@@ -1,4 +1,3 @@
-cat > .github/workflows/sonar.yml <<'EOF'
 name: SonarQube Analysis
 
 on:
@@ -29,7 +28,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
           args: >
-            -Dsonar.projectKey=YOUR_ACTUAL_PROJECT_KEY
+            -Dsonar.projectKey=2400031598_Hello-Sonar
+            -Dsonar.organization=2400031598
             -Dsonar.sources=.
             -Dsonar.java.binaries=target/classes
-EOF
