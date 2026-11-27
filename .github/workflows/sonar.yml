@@ -1,0 +1,35 @@
+cat > .github/workflows/sonar.yml <<'EOF'
+name: SonarQube Analysis
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  sonar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compile Java
+        run: |
+          mkdir -p target/classes
+          javac -d target/classes HelloWorld.java
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v8
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.projectKey=YOUR_ACTUAL_PROJECT_KEY
+            -Dsonar.sources=.
+            -Dsonar.java.binaries=target/classes
+EOF
